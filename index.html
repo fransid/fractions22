@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparaison de fractions – Fransid</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --card: #1a1a2e;
+    --card2: #16213e;
+    --accent1: #f72585;
+    --accent2: #7209b7;
+    --accent3: #3a86ff;
+    --accent4: #06d6a0;
+    --accent5: #ffd166;
+    --correct: #06d6a0;
+    --wrong: #f72585;
+    --text: #e0e0ff;
+    --muted: #a0a0c0;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #0d0d1f 0%, #1a0a3e 50%, #0d0d1f 100%);
+    border-bottom: 2px solid var(--accent2);
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(114,9,183,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(58,134,255,0.2) 0%, transparent 60%);
+  }
+  .logo-wrap { position: relative; z-index: 1; flex-shrink: 0; }
+  .logo-wrap img { height: 72px; border-radius: 12px; display: block; box-shadow: 0 0 24px rgba(114,9,183,0.5); }
+  .header-text { position: relative; z-index: 1; }
+  .header-text h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffd166, #f72585, #3a86ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+  .header-text .subtitle {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .header-text .author {
+    font-size: 0.82rem;
+    color: var(--accent5);
+    margin-top: 6px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  /* ─── INTRO BOX ─── */
+  .intro {
+    max-width: 860px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+  }
+  .intro-card {
+    background: linear-gradient(135deg, #1a1a3a, #0f1530);
+    border: 1px solid rgba(58,134,255,0.3);
+    border-radius: 18px;
+    padding: 22px 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .intro-icon { font-size: 2.2rem; flex-shrink: 0; }
+  .intro-text h2 { font-size: 1.05rem; font-weight: 800; color: var(--accent5); margin-bottom: 8px; }
+  .intro-text p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .intro-text p strong { color: var(--text); }
+  /* ─── SECTION LABELS ─── */
+  .section-label {
+    max-width: 860px;
+    margin: 32px auto 0;
+    padding: 0 20px;
+  }
+  .section-label h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+  }
+  .section-a h3 { background: rgba(247,37,133,0.15); border: 1px solid rgba(247,37,133,0.4); color: #f72585; }
+  .section-b h3 { background: rgba(58,134,255,0.15); border: 1px solid rgba(58,134,255,0.4); color: #3a86ff; }
+  .section-c h3 { background: rgba(6,214,160,0.15); border: 1px solid rgba(6,214,160,0.4); color: #06d6a0; }
+  /* ─── GRID ─── */
+  .grid {
+    max-width: 860px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  /* ─── CARD ─── */
+  .q-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 18px 16px;
+    transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .q-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 18px 18px 0 0;
+  }
+  .section-a .q-card::before { background: linear-gradient(90deg, #f72585, #7209b7); }
+  .section-b .q-card::before { background: linear-gradient(90deg, #3a86ff, #7209b7); }
+  .section-c .q-card::before { background: linear-gradient(90deg, #06d6a0, #3a86ff); }
+  .q-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+  .q-num {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .q-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  /* ─── FRACTIONS DISPLAY ─── */
+  .fraction-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    min-height: 70px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Baloo 2', cursive;
+  }
+  .frac .num, .frac .den {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+  }
+  .frac .bar {
+    width: 100%;
+    min-width: 36px;
+    height: 2.5px;
+    background: var(--accent3);
+    margin: 4px 0;
+    border-radius: 2px;
+  }
+  .whole-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .q-sep {
+    font-size: 1.3rem;
+    color: var(--accent5);
+    font-weight: 800;
+  }
+  /* ─── BUTTONS CHOIX ─── */
+  .choices {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-choice {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.12);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 800;
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-choice:hover:not(:disabled) {
+    background: rgba(58,134,255,0.2);
+    border-color: var(--accent3);
+    transform: scale(1.08);
+  }
+  .btn-choice.correct {
+    background: rgba(6,214,160,0.25) !important;
+    border-color: var(--correct) !important;
+    color: var(--correct) !important;
+    transform: scale(1.12);
+    box-shadow: 0 0 20px rgba(6,214,160,0.4);
+  }
+  .btn-choice.wrong {
+    background: rgba(247,37,133,0.2) !important;
+    border-color: var(--wrong) !important;
+    color: var(--wrong) !important;
+  }
+  .btn-choice:disabled { cursor: not-allowed; }
+  /* ─── STATUS ICON ─── */
+  .q-status {
+    position: absolute;
+    bottom: 12px; right: 14px;
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .q-card.answered .q-status { opacity: 1; }
+  /* ─── BOTTOM BAR ─── */
+  .bottom-bar {
+    max-width: 860px;
+    margin: 34px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn-main {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.5px;
+    border: none;
+  }
+  .btn-score {
+    background: linear-gradient(135deg, #3a86ff, #7209b7);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(58,134,255,0.35);
+  }
+  .btn-score:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(58,134,255,0.5); }
+  .btn-corrige {
+    background: linear-gradient(135deg, #f72585, #7209b7);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(247,37,133,0.35);
+  }
+  .btn-corrige:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(247,37,133,0.5); }
+  .btn-reset {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.15) !important;
+    color: var(--muted);
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  /* ─── SCORE MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 100;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: linear-gradient(135deg, #1a1a3a, #0f1530);
+    border: 1.5px solid rgba(114,9,183,0.4);
+    border-radius: 24px;
+    padding: 40px 50px;
+    text-align: center;
+    max-width: 440px; width: 90%;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+    position: relative;
+    animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal .emoji { font-size: 4rem; margin-bottom: 14px; }
+  .modal h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--accent5);
+  }
+  .modal .score-big {
+    font-family: 'Baloo 2', cursive;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #06d6a0, #3a86ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .modal .score-msg { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .modal .btn-close {
+    margin-top: 24px;
+    padding: 12px 36px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #3a86ff, #7209b7);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .modal .btn-close:hover { transform: scale(1.05); }
+  /* ─── CORRIGÉ PANEL ─── */
+  .corrige-panel {
+    display: none;
+    max-width: 860px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+  }
+  .corrige-panel.show { display: block; }
+  .corrige-header {
+    background: linear-gradient(135deg, rgba(247,37,133,0.15), rgba(114,9,183,0.15));
+    border: 1px solid rgba(247,37,133,0.3);
+    border-radius: 18px;
+    padding: 20px 26px;
+    margin-bottom: 16px;
+  }
+  .corrige-header h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent1);
+    margin-bottom: 6px;
+  }
+  .corrige-header p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .corrige-list { display: flex; flex-direction: column; gap: 10px; }
+  .corrige-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 16px;
+    align-items: start;
+  }
+  .c-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent5);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .c-body {}
+  .c-expr {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--correct);
+    margin-bottom: 4px;
+  }
+  .c-expl { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+  .c-expl strong { color: var(--text); }
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap {
+    max-width: 860px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3a86ff, #f72585);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: right;
+    font-weight: 700;
+  }
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .modal { padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <img src="data:image/jpeg;base64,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" alt="Logo Fransid">
+  </div>
+  <div class="header-text">
+    <h1>Comparaison de fractions décimales</h1>
+    <div class="subtitle">Fractions &gt; 1 · Fractions &lt; 1 · Nombres entiers</div>
+    <div class="author">✦ Exercice de Sid KHALIFA – Fransid ✦</div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 / 25 réponses</div>
+</div>
+
+<div class="intro">
+  <div class="intro-card">
+    <div class="intro-icon">🧮</div>
+    <div class="intro-text">
+      <h2>Comment comparer deux fractions décimales ?</h2>
+      <p>
+        Pour comparer deux fractions décimales, <strong>convertis-les en nombres décimaux</strong> : divise le numérateur par le dénominateur.<br>
+        Puis applique le symbole qui convient : <strong>&lt;</strong> (inférieur), <strong>&gt;</strong> (supérieur) ou <strong>=</strong> (égal).<br>
+        <em>Rappel :</em> si la <strong>fraction est plus grande que 1</strong>, c'est que son numérateur est plus grand que son dénominateur.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION A ══ -->
+<div class="section-label section-a">
+  <h3>🔥 Partie A — Numérateur &gt; Dénominateur (fractions &gt; 1)</h3>
+</div>
+<div class="grid section-a" id="sectionA"></div>
+
+<!-- ══ SECTION B ══ -->
+<div class="section-label section-b">
+  <h3>💧 Partie B — Numérateur &lt; Dénominateur (fractions &lt; 1)</h3>
+</div>
+<div class="grid section-b" id="sectionB"></div>
+
+<!-- ══ SECTION C ══ -->
+<div class="section-label section-c">
+  <h3>⭐ Partie C — Fractions et nombres entiers mélangés</h3>
+</div>
+<div class="grid section-c" id="sectionC"></div>
+
+<!-- ══ BOUTONS ══ -->
+<div class="bottom-bar">
+  <button class="btn-main btn-score" onclick="showScore()">📊 Voir mon score</button>
+  <button class="btn-main btn-corrige" onclick="toggleCorrige()">📖 Corrigé avec explications</button>
+  <button class="btn-main btn-reset" onclick="resetAll()">🔄 Recommencer</button>
+</div>
+
+<!-- ══ CORRIGÉ ══ -->
+<div class="corrige-panel" id="corrigePanel">
+  <div class="corrige-header">
+    <h3>📖 Corrigé détaillé</h3>
+    <p>Voici les bonnes réponses avec les calculs expliqués pour chaque question. Essaie d'abord toutes les questions avant de consulter le corrigé !</p>
+  </div>
+  <div class="corrige-list" id="corrigeList"></div>
+</div>
+
+<!-- ══ MODAL SCORE ══ -->
+<div class="modal-overlay" id="scoreModal">
+  <div class="modal">
+    <div class="emoji" id="scoreEmoji">🎯</div>
+    <h2>Ton score</h2>
+    <div class="score-big" id="scoreBig">— / 25</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <button class="btn-close" onclick="closeModal()">Fermer</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════
+//  DONNÉES – 25 QUESTIONS
+// ═══════════════════════════════
+const questions = [
+  // ── SECTION A : Numérateur > Dénominateur (10 questions)
+  { id:1,  section:'A', left:{n:7,d:4},   right:{n:9,d:4},   answer:'<',
+    expl:'7÷4 = 1,75  et  9÷4 = 2,25.  Comme 1,75 < 2,25, la réponse est <.' },
+  { id:2,  section:'A', left:{n:11,d:5},  right:{n:8,d:4},   answer:'>',
+    expl:'11÷5 = 2,2  et  8÷4 = 2.  Comme 2,2 > 2, la réponse est >.' },
+  { id:3,  section:'A', left:{n:15,d:6},  right:{n:25,d:10}, answer:'=',
+    expl:'15÷6 = 2,5  et  25÷10 = 2,5.  Les deux fractions sont égales.' },
+  { id:4,  section:'A', left:{n:9,d:2},   right:{n:19,d:4},  answer:'<',
+    expl:'9÷2 = 4,5  et  19÷4 = 4,75.  Comme 4,5 < 4,75, la réponse est <.' },
+  { id:5,  section:'A', left:{n:13,d:4},  right:{n:7,d:2},   answer:'<',
+    expl:'13÷4 = 3,25  et  7÷2 = 3,5.  Comme 3,25 < 3,5, la réponse est <.' },
+  { id:6,  section:'A', left:{n:21,d:7},  right:{n:13,d:5},  answer:'>',
+    expl:'21÷7 = 3  et  13÷5 = 2,6.  Comme 3 > 2,6, la réponse est >.' },
+  { id:7,  section:'A', left:{n:17,d:4},  right:{n:34,d:8},  answer:'=',
+    expl:'17÷4 = 4,25  et  34÷8 = 4,25.  Les deux fractions sont égales.' },
+  { id:8,  section:'A', left:{n:25,d:8},  right:{n:9,d:3},   answer:'>',
+    expl:'25÷8 = 3,125  et  9÷3 = 3.  Comme 3,125 > 3, la réponse est >.' },
+  { id:9,  section:'A', left:{n:11,d:4},  right:{n:14,d:5},  answer:'<',
+    expl:'11÷4 = 2,75  et  14÷5 = 2,8.  Comme 2,75 < 2,8, la réponse est <.' },
+  { id:10, section:'A', left:{n:19,d:5},  right:{n:23,d:6},  answer:'<',
+    expl:'19÷5 = 3,8  et  23÷6 ≈ 3,83.  Comme 3,8 < 3,83, la réponse est <.' },
+
+  // ── SECTION B : Numérateur < Dénominateur (10 questions)
+  { id:11, section:'B', left:{n:3,d:10},  right:{n:7,d:10},  answer:'<',
+    expl:'3÷10 = 0,3  et  7÷10 = 0,7.  Comme 0,3 < 0,7, la réponse est <.' },
+  { id:12, section:'B', left:{n:6,d:10},  right:{n:3,d:5},   answer:'=',
+    expl:'6÷10 = 0,6  et  3÷5 = 0,6.  Les deux fractions sont égales.' },
+  { id:13, section:'B', left:{n:7,d:10},  right:{n:3,d:4},   answer:'<',
+    expl:'7÷10 = 0,7  et  3÷4 = 0,75.  Comme 0,7 < 0,75, la réponse est <.' },
+  { id:14, section:'B', left:{n:3,d:4},   right:{n:4,d:5},   answer:'<',
+    expl:'3÷4 = 0,75  et  4÷5 = 0,8.  Comme 0,75 < 0,8, la réponse est <.' },
+  { id:15, section:'B', left:{n:5,d:8},   right:{n:1,d:2},   answer:'>',
+    expl:'5÷8 = 0,625  et  1÷2 = 0,5.  Comme 0,625 > 0,5, la réponse est >.' },
+  { id:16, section:'B', left:{n:25,d:100},right:{n:1,d:4},   answer:'=',
+    expl:'25÷100 = 0,25  et  1÷4 = 0,25.  Les deux fractions sont égales.' },
+  { id:17, section:'B', left:{n:3,d:5},   right:{n:7,d:10},  answer:'<',
+    expl:'3÷5 = 0,6  et  7÷10 = 0,7.  Comme 0,6 < 0,7, la réponse est <.' },
+  { id:18, section:'B', left:{n:9,d:10},  right:{n:8,d:10},  answer:'>',
+    expl:'9÷10 = 0,9  et  8÷10 = 0,8.  Comme 0,9 > 0,8, la réponse est >.' },
+  { id:19, section:'B', left:{n:1,d:4},   right:{n:3,d:10},  answer:'<',
+    expl:'1÷4 = 0,25  et  3÷10 = 0,3.  Comme 0,25 < 0,3, la réponse est <.' },
+  { id:20, section:'B', left:{n:7,d:20},  right:{n:3,d:10},  answer:'>',
+    expl:'7÷20 = 0,35  et  3÷10 = 0,3.  Comme 0,35 > 0,3, la réponse est >.' },
+
+  // ── SECTION C : Mélangés + entiers (5 questions)
+  { id:21, section:'C', left:{whole:2},   right:{n:9,d:5},   answer:'>',
+    expl:'2 est un entier.  9÷5 = 1,8.  Comme 2 > 1,8, la réponse est >.' },
+  { id:22, section:'C', left:{n:3,d:10},  right:{whole:1},   answer:'<',
+    expl:'3÷10 = 0,3.  1 est un entier.  Comme 0,3 < 1, la réponse est <.' },
+  { id:23, section:'C', left:{n:15,d:5},  right:{whole:3},   answer:'=',
+    expl:'15÷5 = 3.  3 est un entier.  Ils sont égaux.' },
+  { id:24, section:'C', left:{whole:4},   right:{n:17,d:4},  answer:'<',
+    expl:'4 est un entier.  17÷4 = 4,25.  Comme 4 < 4,25, la réponse est <.' },
+  { id:25, section:'C', left:{n:7,d:2},   right:{whole:4},   answer:'<',
+    expl:'7÷2 = 3,5.  4 est un entier.  Comme 3,5 < 4, la réponse est <.' },
+];
+
+// Deduplicate: keep only last occurrence per id (the corrected ones)
+const seen = {};
+const deduped = [];
+for(const q of questions){
+  seen[q.id] = q;
+}
+for(let i=1;i<=25;i++){
+  if(seen[i]) deduped.push(seen[i]);
+}
+
+const CHOICES = ['<', '=', '>'];
+let answered = {};
+let corrigeVisible = false;
+
+function renderFrac(side){
+  if(side.whole !== undefined){
+    return `<span class="whole-num">${side.whole}</span>`;
+  }
+  return `<span class="frac"><span class="num">${side.n}</span><span class="bar"></span><span class="den">${side.d}</span></span>`;
+}
+
+function buildCards(sectionId, questions){
+  const el = document.getElementById(sectionId);
+  el.innerHTML = '';
+  for(const q of questions){
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + q.id;
+    card.innerHTML = `
+      <div class="q-num">N°${q.id}</div>
+      <div class="q-label">${
+        q.section==='A' ? '🔥 Frac. &gt; 1' :
+        q.section==='B' ? '💧 Frac. &lt; 1' : '⭐ Mélangé'
+      }</div>
+      <div class="fraction-row">
+        ${renderFrac(q.left)}
+        <span class="q-sep">?</span>
+        ${renderFrac(q.right)}
+      </div>
+      <div class="choices" id="choices-${q.id}">
+        ${CHOICES.map(c=>`<button class="btn-choice" onclick="choose(${q.id},'${c}')" id="btn-${q.id}-${c==='<'?'lt':c==='>'?'gt':'eq'}">${c}</button>`).join('')}
+      </div>
+      <div class="q-status" id="status-${q.id}"></div>
+    `;
+    el.appendChild(card);
+  }
+}
+
+function choose(id, val){
+  if(answered[id]) return;
+  const q = deduped.find(x=>x.id===id);
+  answered[id] = val;
+  const correct = val === q.answer;
+
+  const card = document.getElementById('card-'+id);
+  card.classList.add('answered');
+
+  const btnIds = {'<':'lt','=':'eq','>':'gt'};
+  CHOICES.forEach(c=>{
+    const btn = document.getElementById(`btn-${id}-${btnIds[c]}`);
+    btn.disabled = true;
+    if(c === q.answer) btn.classList.add('correct');
+    else if(c === val && !correct) btn.classList.add('wrong');
+  });
+
+  const sep = card.querySelector('.q-sep');
+  sep.textContent = q.answer;
+  sep.style.color = '#06d6a0';
+
+  const status = document.getElementById('status-'+id);
+  status.textContent = correct ? '✅' : '❌';
+
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = deduped.length;
+  const done = Object.keys(answered).length;
+  document.getElementById('progressFill').style.width = (done/total*100)+'%';
+  document.getElementById('progressLabel').textContent = done+' / '+total+' réponses';
+}
+
+function showScore(){
+  const total = deduped.length;
+  const correct = deduped.filter(q=>answered[q.id]===q.answer).length;
+  const pct = Math.round(correct/total*100);
+  document.getElementById('scoreBig').textContent = correct+' / '+total;
+
+  let emoji, msg;
+  if(pct===100){ emoji='🏆'; msg='Parfait ! Tu maîtrises parfaitement la comparaison de fractions décimales. Bravo !'; }
+  else if(pct>=80){ emoji='🌟'; msg='Excellent travail ! Tu as bien compris la comparaison de fractions. Continue comme ça !'; }
+  else if(pct>=60){ emoji='👍'; msg='Bon travail ! Quelques petites erreurs, revois les calculs de division décimale.'; }
+  else if(pct>=40){ emoji='💪'; msg='C\'est un début ! Rappelle-toi : divise le numérateur par le dénominateur pour comparer.'; }
+  else { emoji='📚'; msg='Continue tes efforts ! Relis la méthode et réessaie. Tu vas y arriver !'; }
+
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreModal').classList.add('show');
+}
+
+function closeModal(){ document.getElementById('scoreModal').classList.remove('show'); }
+
+function toggleCorrige(){
+  const panel = document.getElementById('corrigePanel');
+  corrigeVisible = !corrigeVisible;
+  if(corrigeVisible){
+    buildCorrige();
+    panel.classList.add('show');
+  } else {
+    panel.classList.remove('show');
+  }
+}
+
+function fracStr(side){
+  if(side.whole!==undefined) return side.whole+'';
+  return side.n+'/'+side.d;
+}
+
+function buildCorrige(){
+  const list = document.getElementById('corrigeList');
+  list.innerHTML = '';
+  for(const q of deduped){
+    const item = document.createElement('div');
+    item.className = 'corrige-item';
+    const playerAnswer = answered[q.id];
+    const ok = playerAnswer === q.answer;
+    const statusStr = playerAnswer
+      ? (ok ? '<span style="color:var(--correct)">✅ Correcte</span>' : '<span style="color:var(--wrong)">❌ Incorrecte (tu as répondu : '+playerAnswer+')</span>')
+      : '<span style="color:var(--muted)">— Non répondue</span>';
+
+    item.innerHTML = `
+      <div class="c-num">N°${q.id}</div>
+      <div class="c-body">
+        <div class="c-expr">${fracStr(q.left)} <strong style="color:var(--accent5)">${q.answer}</strong> ${fracStr(q.right)} &nbsp;${statusStr}</div>
+        <div class="c-expl">${q.expl}</div>
+      </div>
+    `;
+    list.appendChild(item);
+  }
+}
+
+function resetAll(){
+  answered = {};
+  corrigeVisible = false;
+  document.getElementById('corrigePanel').classList.remove('show');
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressLabel').textContent = '0 / 25 réponses';
+  buildCards('sectionA', deduped.filter(q=>q.section==='A'));
+  buildCards('sectionB', deduped.filter(q=>q.section==='B'));
+  buildCards('sectionC', deduped.filter(q=>q.section==='C'));
+}
+
+// Init
+buildCards('sectionA', deduped.filter(q=>q.section==='A'));
+buildCards('sectionB', deduped.filter(q=>q.section==='B'));
+buildCards('sectionC', deduped.filter(q=>q.section==='C'));
+
+// Close modal on overlay click
+document.getElementById('scoreModal').addEventListener('click', function(e){
+  if(e.target===this) closeModal();
+});
+</script>
+</body>
+</html>
